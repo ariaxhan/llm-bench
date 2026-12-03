@@ -3,8 +3,8 @@ from llm_bench.weekly import changes, failures
 
 def test_failures_lists_errored_tests_only():
     run = {"results": [
-        {"test_id": "a", "details": {"error": "timeout"}},
-        {"test_id": "b", "details": {"score": 0}},
+        {"test_id": "a", "raw_output": "ERROR: timeout\n", "details": {"error": "timeout"}},
+        {"test_id": "b", "raw_output": "def f(): ...", "details": {"error": "AssertionError"}},
     ]}
     assert failures(run) == [{"test_id": "a", "error": "timeout"}]
 

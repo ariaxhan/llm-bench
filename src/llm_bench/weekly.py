@@ -28,11 +28,15 @@ def ollama_versions(base_url: str = "http://localhost:11434") -> dict[str, dict]
 
 
 def failures(run: dict) -> list[dict]:
-    """Tests that did not complete (provider/runtime error), as opposed to low scores."""
+    """Tests the runner could not complete (provider/runtime exception), not low scores.
+
+    Verifiers also use a details "error" key for wrong model answers; only the
+    runner's exception path sets raw_output to "ERROR: ...".
+    """
     return [
-        {"test_id": r["test_id"], "error": r["details"]["error"]}
+        {"test_id": r["test_id"], "error": r["details"].get("error", "")}
         for r in run["results"]
-        if isinstance(r.get("details"), dict) and "error" in r["details"]
+        if r.get("raw_output", "").startswith("ERROR: ")
     ]
 
 
