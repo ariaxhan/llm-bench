@@ -360,6 +360,31 @@ def score_run(results_file, as_json):
         print(render_run_report(scored, source=results_file))
 
 
+@main.command()
+@click.option("-o", "--output", default="LEADERBOARD.md", help="Output markdown path")
+def leaderboard(output):
+    """Regenerate the leaderboard from tracked results/**/*.json."""
+    from llm_bench.leaderboard import build
+
+    Path(output).write_text(build(Path.cwd()))
+    console.print(f"wrote {output}")
+
+
+@main.command()
+def weekly():
+    """Scheduled run: roster in schedule/roster.json -> results/weekly/<date>.json."""
+    from llm_bench.weekly import run_weekly
+
+    path, report = run_weekly()
+    console.print(f"{report['status']}: {path}")
+    for r in report["runs"]:
+        for f in r["failures"]:
+            console.print(f"[red]FAILED {r['model']} {f['test_id']}: {f['error']}[/red]")
+    for c in report["crashed_models"]:
+        console.print(f"[red]CRASHED {c['model']}: {c['error']}[/red]")
+    sys.exit(0 if report["status"] == "complete" else 1)
+
+
 def _save_results(runs: list[BenchmarkRun], path: str, test_list=None) -> None:
     """Save auditable answers and cohort summaries alongside scores."""
     from llm_bench.tests import BENCHMARK_REVISION, cohort_for

@@ -49,6 +49,8 @@ llm-bench quick phi4:14b
 ```
 
 
+**[Leaderboard](LEADERBOARD.md)**: generated from tracked `results/**/*.json` by `llm-bench leaderboard`.
+
 ## Grading revision: 2026-10-02
 
 Commission: `Vaults/_meta/commissions/active/2026-10-02-correct-llm-bench-grading-defects-separate-routi.md`.
@@ -100,6 +102,18 @@ requested temperature, revision, cohort means and full-score counts. `PASS` now
 means a full grader score (1.0); partial credit is not a pass. Full scores are still
 bounded by each verifier's coverage. Invented per-test Claude baselines are no longer
 displayed and new runs do not infer a Claude tier from a numeric threshold.
+
+## Weekly leaderboard (scheduled)
+
+`llm-bench weekly` runs the full suite on `schedule/roster.json`, writes
+`results/weekly/<date>.json` with Ollama model digests, per-model failed tests and
+score changes vs the previous run, and refreshes this table. A run with any test that
+did not complete is marked `failed` and exits nonzero. Scheduled Mondays 03:00 via
+`schedule/com.llm-bench.weekly.plist` (install: copy to `~/Library/LaunchAgents/`,
+`launchctl load` it); `schedule/weekly.sh` commits and pushes the result.
+
+<!-- weekly:start -->
+<!-- weekly:end -->
 
 ## Historical leaderboard (pre-correction)
 
