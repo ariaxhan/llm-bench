@@ -1,0 +1,8 @@
+{
+  "max_tokens": 4096,
+  "models": [
+    {"model": "qwen3.5:9b", "provider": "ollama"},
+    {"model": "qwen2.5:7b-instruct", "provider": "ollama"},
+    {"model": "devstral:24b", "provider": "ollama"}
+  ]
+}
