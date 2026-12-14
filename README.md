@@ -113,13 +113,13 @@ did not complete is marked `failed` and exits nonzero. Scheduled Mondays 03:00 v
 `launchctl load` it); `schedule/weekly.sh` commits and pushes the result.
 
 <!-- weekly:start -->
-Latest scheduled run: `results/weekly/2026-12-07.json` (2026-12-07, status **complete**, 42 tests, max_tokens 4096).
+Latest scheduled run: `results/weekly/2026-12-14.json` (2026-12-14, status **complete**, 42 tests, max_tokens 4096).
 
 | Rank | Model | Version | Score | Routine | Stress | Change | Failed tests |
 |------|-------|---------|-------|---------|--------|--------|--------------|
 | 1 | devstral:24b | 4082adfad3fa | 0.856 | 0.886 | 0.844 | +0.000 | none |
-| 2 | qwen2.5:7b-instruct | 156bcbf71df6 | 0.837 | 0.897 | 0.813 | +0.000 | none |
-| 3 | qwen3.5:9b | d63f830f28d5 | 0.802 | 0.759 | 0.819 | +0.053 | none |
+| 2 | qwen3.5:9b | d63f830f28d5 | 0.851 | 0.813 | 0.866 | +0.049 | none |
+| 3 | qwen2.5:7b-instruct | 156bcbf71df6 | 0.837 | 0.897 | 0.813 | +0.000 | none |
 <!-- weekly:end -->
 
 ## Historical leaderboard (pre-correction)
